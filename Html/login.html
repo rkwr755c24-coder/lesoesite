@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="authors" content="Gonçalo e Vanessa">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta</title>
+    <link rel="stylesheet" href="/Css/login.css">
+    <link rel="stylesheet" href="/Css/profile-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="corpo-login">
+    <div class="campo-entrada">
+        <div class="logo-container">
+            <img src="/images/logo.png" alt="Logótipo" class="logo-img">
+        </div>
+     
+        <h1>Criar Conta</h1>
+        <p class="subtitulo">Preencha os dados abaixo para se registar na SportCare</p>
+        
+        <div id="mensagem-formulario" class="sucesso-msg" style="display:none;"></div>
+
+        <form id="formulario-registro" class="formulario-container">
+            <div class="input-grupo">
+                <i class="fas fa-user-circle icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Nome Completo<span class="obrigatorio">*</span></p>
+                    <input type="text" id="nome-completo" class="input-padrao" placeholder="João Silva" required>
+                    <span class="mensagem-erro">Preencha o nome completo</span>
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-at icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Nome de Utilizador<span class="obrigatorio">*</span></p>
+                    <input type="text" id="nome-utilizador" class="input-padrao" placeholder="joao_silva" required>
+                    <span class="mensagem-erro">Preencha o nome de utilizador</span>
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-lock icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Palavra passe<span class="obrigatorio">*</span></p>
+                    <input type="password" id="senha" class="input-padrao" placeholder="••••••" required>
+                    <span class="mensagem-erro">Mínimo 6 caracteres</span>
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-unlock-alt icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Confirmar Palavra Passe<span class="obrigatorio">*</span></p>
+                    <input type="password" id="confirmar-senha" class="input-padrao" placeholder="••••••" required>
+                    <span class="mensagem-erro">As senhas não coincidem</span>
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-envelope icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Email<span class="obrigatorio">*</span></p>
+                    <input type="email" id="email" class="input-padrao" placeholder="joao@email.com" required>
+                    <span class="mensagem-erro">Email inválido</span>
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-running icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Desporto Prático</p>
+                    <input type="text" id="desporto" class="input-padrao" placeholder="Ex: Futebol, Natação...">
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-weight icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Peso (kg)</p>
+                    <input type="number" id="peso" class="input-padrao" placeholder="70" min="0" max="300">
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-arrows-alt-v icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Altura (cm)</p>
+                    <input type="number" id="altura" class="input-padrao" placeholder="180" min="0" max="250">
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-calendar-alt icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Idade</p>
+                    <input type="number" id="idade" class="input-padrao" placeholder="25" min="13" max="120">
+                </div>
+            </div>
+
+            <div class="input-grupo">
+                <i class="fas fa-venus-mars icone-roxo"></i>
+                <div class="campo-label-input">
+                    <p class="label-input">Sexo</p>
+                    <input type="text" id="genero" class="input-padrao" placeholder="Ex: Masculino, Feminino...">
+                </div>
+            </div>
+
+            <div class="botoes-container">
+                <button type="submit" class="btn-submeter">
+                    <i class="fas fa-paper-plane"></i><strong>Criar Conta</strong>
+                </button>
+            </div>
+        </form>
+
+        <p style="margin-top: 25px; font-size: 14px; color: #64748b;">
+            Já tem conta? <a href="autenticaçao.html" style="color: #6b4cf7; font-weight: 600; text-decoration: none;">Faça login</a>
+        </p>
+    </div> 
+
+    <script src="/Js/autenticacaoSistema.js"></script>
+    <script src="/Js/loginFormulario.js"></script>
+    <script src="/Js/profile-system.js" defer></script>
+</body>       
+</html>
+

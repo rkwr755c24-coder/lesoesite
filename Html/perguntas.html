@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs</title>
+  <link rel="stylesheet" href="/Css/styles.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      padding: 0;
+      color: #1e293b;
+    }
+
+    .recursos-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .recursos-header {
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .recursos-header h1 {
+      font-size: 28px;
+      margin: 0;
+      color: #000;
+    }
+
+    .recursos-header p {
+      color: #64748b;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+      transition: color 0.3s;
+      padding: 0;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .tab.active {
+      color: #2563eb;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 5px;
+    }
+
+    .tab:hover {
+      color: #2563eb;
+    }
+
+    h1 {
+      text-align: left;
+      margin-bottom: 30px;
+      color: #0f172a;
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .faq-item:hover {
+      background: #f1f5f9;
+    }
+
+    .faq-question {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .faq-answer {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #475569;
+      display: none;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="/images/logo.png" alt="Logótipo sobre lesões desportivas" width="60" height="60">
+        </a>
+        <span class="brand-text">SportCare</span>
+      </div>
+      <ul>
+        <li><a href="index.html" class="nav-button">Início</a></li>
+        <li><a href="prevencao.html" class="nav-button">Prevenção</a></li>
+        <li><a href="lesoes.html" class="nav-button">Lesões</a></li>
+        <li><a href="especialistas.html" class="nav-button">Especialistas</a></li>
+        <li><a href="organizacoes.html" class="nav-button">Entidades</a></li>
+        <li><a href="quizz.html" class="nav-button">Quiz</a></li>
+        <li><a href="recursosadicionais.html" class="nav-button">Recursos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="recursos-container">
+    <header class="recursos-header">
+      <h1>Perguntas Frequentes</h1>
+      <p>Tira as tuas dúvidas sobre lesões e desporto.</p>
+    </header>
+
+    <div class="tabs">
+      <a href="todos-recursos.html" class="tab">Todos</a>
+      <a href="artigos.html" class="tab">Artigos</a>
+      <a href="videosrecursos.html" class="tab">Vídeos</a>
+      <a href="guia.html" class="tab">Guias</a>
+      <a href="perguntas.html" class="tab active">FAQs</a>
+    </div>
+
+    <div class="faq-container">
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">Quais são as lesões desportivas mais comuns?</div>
+      <div class="faq-answer">
+        As mais frequentes incluem entorses, distensões musculares, tendinites, fraturas por stress e lesões ligamentares.
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">Quando devo aplicar gelo ou calor?</div>
+      <div class="faq-answer">
+        O gelo é recomendado nas primeiras 48 horas para reduzir dor e inflamação. O calor é útil mais tarde para relaxar músculos e melhorar a circulação.
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">Como posso prevenir lesões durante o treino?</div>
+      <div class="faq-answer">
+        Um bom aquecimento, técnica correta, progressão gradual da carga e descanso adequado são essenciais para prevenir lesões.
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">Quando devo procurar um fisioterapeuta?</div>
+      <div class="faq-answer">
+        Se a dor persistir mais de 48 horas, houver inchaço significativo, limitação de movimento ou sensação de instabilidade, é recomendada avaliação profissional.
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-question">Posso continuar a treinar mesmo com dor?</div>
+      <div class="faq-answer">
+        Dor persistente é um sinal de alerta. Treinar com dor pode agravar a lesão e prolongar o tempo de recuperação.
+      </div>
+    </div>
+    <div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">O que devo fazer imediatamente após sofrer uma lesão?</div>
+  <div class="faq-answer">
+    Segue o protocolo RICE: repouso, gelo, compressão e elevação nas primeiras 48 horas.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">Como sei se uma lesão é grave?</div>
+  <div class="faq-answer">
+    Dor intensa, incapacidade de apoiar peso, deformidade visível, estalidos no momento da lesão ou inchaço rápido indicam gravidade.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">As lesões podem ser causadas por excesso de treino?</div>
+  <div class="faq-answer">
+    Sim. O overtraining aumenta o risco de tendinites, fraturas por stress e fadiga muscular.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">É normal sentir dor muscular após o treino?</div>
+  <div class="faq-answer">
+    A dor muscular tardia (DOMS) é comum 24–72 horas após esforço intenso, mas não deve limitar movimentos por vários dias.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">O alongamento previne lesões?</div>
+  <div class="faq-answer">
+    O alongamento melhora mobilidade, mas não substitui aquecimento. A prevenção depende de técnica, força e progressão adequada.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">Quando posso voltar ao treino após uma lesão?</div>
+  <div class="faq-answer">
+    Só quando estiver sem dor, com amplitude de movimento normal e força semelhante ao lado não lesionado.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">O uso de joelheiras ou cintas previne lesões?</div>
+  <div class="faq-answer">
+    Podem ajudar em casos específicos, mas não substituem treino de força, estabilidade e técnica adequada.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">As crianças têm maior risco de lesões desportivas?</div>
+  <div class="faq-answer">
+    Sim, especialmente devido ao crescimento ósseo e desequilíbrios musculares. Supervisão e técnica correta são essenciais.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">O que são fraturas por stress?</div>
+  <div class="faq-answer">
+    Pequenas fissuras no osso causadas por impacto repetitivo, comuns em corrida e saltos.
+  </div>
+</div>
+
+<div class="faq-item" onclick="toggleFAQ(this)">
+  <div class="faq-question">A alimentação influencia o risco de lesões?</div>
+  <div class="faq-answer">
+    Sim. Deficiências de cálcio, vitamina D, proteína ou hidratação inadequada aumentam o risco de fadiga e lesões.
+  </div>
+</div>
+
+
+  </div>
+
+  <script>
+    function toggleFAQ(element) {
+      const answer = element.querySelector('.faq-answer');
+      answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+  </div>
+  </div>
+
+  <script src="/Js/profile-system.js" defer></script>
+</body>
+</html>

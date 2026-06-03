@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="authors" content="Gonçalo e Vanessa">
+  <link rel="stylesheet" href="/Css/styles.css">
+  <link rel="stylesheet" href="/Css/lesoes.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Lesões Musculoesqueléticas</title>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="/images/logo.png" alt="Logótipo sobre lesões desportivas" width="60" height="60">
+        </a>
+        <span class="brand-text">SportCare</span>
+      </div>
+      <ul>
+        <li><a href="index.html" class="nav-button">Início</a></li>
+        <li><a href="prevencao.html" class="nav-button">Prevenção</a></li>
+        <li><a href="lesoes.html" class="nav-button active">Lesões</a></li>
+        <li><a href="especialistas.html" class="nav-button">Especialistas</a></li>
+        <li><a href="organizacoes.html" class="nav-button">Entidades</a></li>
+        <li><a href="quizz.html" class="nav-button">Quiz</a></li>
+        <li><a href="recursosadicionais.html" class="nav-button">Recursos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container-principal">
+    <header class="lesoes-intro">
+      <div class="lesoes-header-row">
+        <a href="index.html" class="home-link"><i class="fa-solid fa-house"></i> Início</a>
+      </div>
+      <div class="lesoes-header-content">
+        <h1 class="titulo-lesoes">Lesões</h1>
+        <p>Conhece as lesões mais comuns, os seus sintomas, causas e como prevenir.</p>
+      </div>
+    </header>
+
+    <div class="lesoes-tabs">
+      <button class="lesoes-tab active" data-filter="all">Todas</button>
+      <button class="lesoes-tab" data-filter="lower">Membros inferiores</button>
+      <button class="lesoes-tab" data-filter="upper">Membros superiores</button>
+      <button class="lesoes-tab" data-filter="spine">Coluna</button>
+      <button class="lesoes-tab" data-filter="other">Outras</button>
+    </div>
+
+    <div class="lesoes-grid">
+      <a href="entorse.html" class="lesoes-card" data-category="lower">
+        <div class="card-icon"><img src="/images/entorse.png" alt="Entorse"></div>
+        <div class="card-body">
+          <h3>Entorse</h3>
+          <p>Lesão dos ligamentos causada por movimentos bruscos.</p>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a href="tendinite.html" class="lesoes-card" data-category="upper">
+        <div class="card-icon"><img src="/images/tendinite.png" alt="Tendinite"></div>
+        <div class="card-body">
+          <h3>Tendinite</h3>
+          <p>Inflamação dos tendões causada por esforço repetido.</p>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a href="distensao.html" class="lesoes-card" data-category="lower">
+        <div class="card-icon"><img src="/images/distensao.png" alt="Distensão Muscular"></div>
+        <div class="card-body">
+          <h3>Distensão muscular</h3>
+          <p>Ruptura das fibras musculares por estiramento.</p>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a href="fratura.html" class="lesoes-card" data-category="lower">
+        <div class="card-icon"><img src="/images/fratura.png" alt="Fratura de Stress"></div>
+        <div class="card-body">
+          <h3>Fratura de stress</h3>
+          <p>Pequenas fissuras nos ossos causadas por repetições de impacto.</p>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a href="bursite.html" class="lesoes-card" data-category="upper">
+        <div class="card-icon"><img src="/images/bursite.png" alt="Bursite"></div>
+        <div class="card-body">
+          <h3>Bursite</h3>
+          <p>Inflamação das bursas que causam dor e sensibilidade.</p>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a href="concussao.html" class="lesoes-card" data-category="other">
+        <div class="card-icon"><img src="/images/concussao.png" alt="Concussão"></div>
+        <div class="card-body">
+          <h3>Concussão</h3>
+          <p>Impacto na cabeça que pode afetar temporariamente a função cerebral.</p>
+        </div>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </main>
+  <script src="/Js/lesoes.js"></script>
+  <script src="/Js/profile-system.js" defer></script>
+
+</body>
+</html>

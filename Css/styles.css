@@ -1,0 +1,702 @@
+/* ======== TEMAS COM VARIÁVEIS CSS ======== */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9ff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+  --nav-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1e293b;
+  --bg-secondary: #0f172a;
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --border-color: #334155;
+  --nav-bg: #1e293b;
+}
+
+html {
+  transition: background-color 0.3s, color 0.3s;
+}
+
+[data-theme="dark"] {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* ======== ESTILO GLOBAL ======== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ======== NAVEGAÇÃO ======== */
+nav {
+  background-color: var(--nav-bg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 15px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-brand img {
+  border-radius: 50%;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #4a6cf7;
+}
+
+[data-theme="dark"] nav a {
+  color: #a5d8ff;
+}
+
+.nav-button {
+  text-decoration: none;
+  color: #4a6cf7;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+[data-theme="dark"] .nav-button {
+  color: #a5d8ff;
+}
+
+.nav-button:hover {
+  color: #1e40af;
+}
+
+[data-theme="dark"] .nav-button:hover {
+  color: #64b5f6;
+}
+
+/* ======== CONTAINERS ======== */
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.homepage {
+  padding: 0 20px 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.1fr) minmax(300px, 0.9fr);
+  gap: 30px;
+  align-items: center;
+  padding: 60px 0 40px;
+}
+
+.hero-copy {
+  max-width: 640px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2563eb;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.6rem, 2.5vw, 3.8rem);
+  line-height: 1.05;
+  margin: 0 0 20px;
+  color: #0f172a;
+}
+
+.hero-copy p {
+  max-width: 520px;
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+  color: #334155;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.btn-primary,
+button.btn-primary {
+  background: linear-gradient(90deg, #4a6cf7, #2563eb);
+}
+
+.btn-secondary,
+button.btn-secondary {
+  background: #eef2ff;
+  color: #2563eb;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.16);
+}
+
+.hero-highlights {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.highlight-card {
+  flex: 1 1 180px;
+  background: var(--bg-primary);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+.highlight-card strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.highlight-card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.hero-visual {
+  display: grid;
+  gap: 24px;
+}
+
+.stats-card,
+.chart-card,
+.callout-card,
+.feature-card,
+.info-card {
+  background: var(--bg-primary);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border-color);
+}
+
+.stats-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.stats-card-header h3,
+.chart-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.stats-card-header span {
+  background: #eef2ff;
+  color: #2563eb;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.meter {
+  width: 100%;
+  height: 16px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #4a6cf7, #2563eb);
+  border-radius: 999px;
+}
+
+.chart-card p {
+  margin: 0;
+  color: #475569;
+}
+
+.bar-chart {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.bar-item {
+  display: grid;
+  gap: 10px;
+}
+
+.bar-item span:first-child {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.bar {
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4a6cf7, #2563eb);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.info-section .info-cards,
+.feature-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.info-card {
+  padding: 28px;
+}
+
+.info-card h3 {
+  margin: 0 0 14px;
+  font-size: 2rem;
+  color: #0f172a;
+}
+
+.info-card p {
+  margin: 0;
+  color: #475569;
+}
+
+.feature-section {
+  margin-top: 40px;
+}
+
+.feature-section h2 {
+  margin-bottom: 24px;
+}
+
+.feature-card {
+  display: grid;
+  gap: 18px;
+}
+
+.feature-card i {
+  font-size: 1.6rem;
+  color: #4a6cf7;
+}
+
+.feature-card h3 {
+  margin: 0;
+}
+
+.feature-card p {
+  margin: 0;
+  color: #475569;
+}
+
+.callout-section {
+  margin-top: 45px;
+}
+
+.callout-card {
+  display: grid;
+  gap: 22px;
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fbff 100%);
+}
+
+.callout-card h2 {
+  margin: 0;
+}
+
+.callout-card p {
+  margin: 0;
+  color: #475569;
+}
+
+.brand-text {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.nav-button.active,
+.nav-button:hover {
+  color: #1d4ed8;
+}
+
+@media (max-width: 980px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-visual {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  nav {
+    padding: 15px 20px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* ======== BOTÕES ======== */
+button, .btn {
+  background: linear-gradient(90deg, #4a6cf7, #2563eb);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: linear-gradient(90deg, #2563eb, #1e40af);
+}
+
+/* ======== FORMULÁRIOS ======== */
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+input:focus, select:focus {
+  border-color: #4a6cf7;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ======== LOGIN / AUTENTICAÇÃO ======== */
+.corpo-login {
+  background-color: #f3f4ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-wrapper {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 40px;
+  width: 400px;
+  text-align: center;
+}
+
+.login-wrapper h1 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.login-wrapper p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+/* ======== QUIZ ======== */
+.quiz-container {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  padding: 40px;
+  width: 60%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.progress-wrapper {
+  width: 80%;
+  height: 20px;
+  background: #d0d7ff;
+  border-radius: 10px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #4a6cf7;
+  transition: width 0.4s ease;
+}
+
+/* ======== ORGANIZAÇÕES ======== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 24px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card h3 {
+  color: #1e3a8a;
+  font-size: 16px;
+}
+
+.btn-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ======== RECURSOS ADICIONAIS ======== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.card-img {
+  width: 100%;
+  height: 150px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+.tag {
+  background-color: #e0e7ff;
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+/* ======== LESÕES ======== */
+.container-lesao {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.header-lesao {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.header-lesao img {
+  width: 250px;
+  border-radius: 15px;
+}
+
+.grid-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.info-box {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  padding: 20px;
+}
+
+.exercicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* ======== PREVENÇÃO ======== */
+.container-prevencao {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.blocos-prevencao {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.bloco {
+  display: flex;
+  align-items: center;
+  background-color: #f8f6ff;
+  border-radius: 15px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.icone {
+  font-size: 28px;
+  color: #6b4cf7;
+  margin-right: 20px;
+}
+
+.texto h3 {
+  font-size: 16px;
+  color: #000;
+}
+
+.texto p {
+  font-size: 14px;
+  color: #475569;
+}
+/* ===== Corrige background do header principal ===== */
+.prevencao-hero {
+  /* Se tens inline style com background-image, este bloco irá controlar o comportamento */
+  background-size: cover;            /* cobre a área sem distorcer */
+  background-position: center center;/* centra a imagem */
+  background-repeat: no-repeat;      /* não repete */
+  display: flex;
+  align-items: center;               /* centra verticalmente o conteúdo */
+  justify-content: center;           /* centra horizontalmente o conteúdo */
+  min-height: 420px;                 /* altura mínima para manter proporção */
+  width: 100%;
+  border-radius: 12px;               /* opcional: arredonda cantos */
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+  transition: background-position 0.4s ease;
+}
+
+/* Overlay suave para melhorar contraste do texto */
+.prevencao-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.06) 60%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+}
+
+/* Conteúdo dentro do header (garante que fica acima do overlay) */
+.prevencao-hero .prevencao-header,
+.prevencao-hero .content-center {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  padding: 36px 20px;
+  box-sizing: border-box;
+  color: #ffffff; /* assume texto claro sobre a imagem; ajusta se necessário */
+}
+
+/* Ajustes para botões e texto dentro do header */
+.prevencao-hero h2,
+.prevencao-hero h3,
+.prevencao-hero h4 {
+  margin: 0 0 12px 0;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+
+/* Responsividade: reduz altura em ecrãs pequenos */
+@media (max-width: 900px) {
+  .prevencao-hero {
+    min-height: 340px;
+    background-position: center 30%;
+  }
+  .prevencao-hero .content-center {
+    padding: 28px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .prevencao-hero {
+    min-height: 300px;
+    background-position: center 40%;
+  }
+  .prevencao-hero h2 { font-size: 20px; }
+  .prevencao-hero h3 { font-size: 16px; }
+  .prevencao-hero h4 { font-size: 13px; }
+}

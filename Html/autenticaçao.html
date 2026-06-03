@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="authors" content="Gonçalo e Vanessa">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autenticação</title>
+  <link rel="stylesheet" href="/Css/styles.css">
+  <link rel="stylesheet" href="/Css/autenticacao.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="corpo-autenticacao">
+  <div class="login-wrapper">
+    <div class="logo-container">
+      <img src="/images/logo.png" alt="Logótipo" class="logo-img">
+    </div>
+
+    <div class="texto-cabecalho">
+      <h1>Seja bem vindo ao nosso site!</h1>
+      <p class="subtitulo">Aceda à sua conta para continuar</p>
+    </div>
+
+    <form class="form-login" id="form-autenticacao" action="#" method="POST" onsubmit="realizarLogin(event)">
+      <div class="input-group">
+        <span class="icon">👤</span>
+        <input type="text" id="usuario" class="input-padrao" placeholder="Nome de utilizador ou email" autocomplete="username" required>
+      </div>
+
+      <div class="input-group">
+        <span class="icon">🔒</span>
+        <input type="password" id="senha" class="input-padrao" placeholder="Palavra-passe" autocomplete="current-password" required>
+        <button type="button" id="toggleSenha" class="input-toggle" aria-label="Mostrar senha">👁️</button>
+      </div>
+
+      <div id="mensagem-autenticacao" style="display:none; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; font-weight: 600;"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;">
+        <a href="#" class="btn-forgot">Esqueci a minha palavra passe</a>
+        <button type="submit" class="btn-entrar" style="border: none; cursor: pointer;">Entrar</button>
+      </div>
+
+      <div class="divisor"><span>OU</span></div>
+
+      <a href="login.html" class="btn-registo">Ainda não tem conta? <strong>Registe-se</strong></a>
+    </form>
+  </div>
+
+  <script src="/Js/autenticacaoSistema.js"></script>
+  <script src="/Js/autenticacaoLogin.js"></script>
+  <script src="/Js/profile-system.js" defer></script>
+</body>
+</html>

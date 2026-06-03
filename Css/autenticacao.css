@@ -1,0 +1,143 @@
+body.corpo-autenticacao {
+    background-color: #f3f4ff;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-wrapper {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 40px 32px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.logo-img {
+    width: 140px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 22px;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-grou2 .icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4a6cf7;
+    font-size: 18px;
+}
+
+.input-padrao {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #d0d7ff;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+.input-padrao:focus {
+    border-color: #4a6cf7;
+}
+
+.btn-entrar {
+    display: inline-block;
+    background: linear-gradient(90deg, #4a6cf7, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 0;
+}
+
+.btn-entrar:hover {
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+}
+
+.divisor {
+    margin: 25px 0;
+    border-bottom: 1px solid #ccc;
+    position: relative;
+}
+
+.divisor span {
+    background-color: #fff;
+    padding: 0 10px;
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #777;
+    font-weight: bold;
+}
+
+.btn-registo {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 25px;
+    border: 2px solid #4a6cf7;
+    border-radius: 10px;
+    color: #4a6cf7;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn-registo:hover {
+    background-color: #4a6cf7;
+    color: white;
+}
+
+.input-group .input-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.btn-forgot {
+    display: inline-block;
+    background: #12303f;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-forgot:hover {
+    opacity: 0.95;
+}

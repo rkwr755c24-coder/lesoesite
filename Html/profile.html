@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="authors" content="Gonçalo e Vanessa">
+  <title>Meu Perfil - SportCare</title>
+  <link rel="stylesheet" href="/Css/styles.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* PROFILE PAGE SPECIFIC STYLES */
+    .profile-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .profile-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 20px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    [data-theme="dark"] .profile-header {
+      background: linear-gradient(135deg, #764ba2 0%, #5a3a80 100%);
+    }
+
+    .profile-avatar-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .profile-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      border: 4px solid white;
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-avatar-default {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .profile-header-info h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .profile-header-info p {
+      margin: 8px 0 0 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .profile-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .profile-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .profile-card h2 {
+      font-size: 18px;
+      color: var(--text-primary);
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-card h2 i {
+      color: #667eea;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-item {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-item .value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-item .label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.3s;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn-save,
+    .btn-cancel {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-cancel {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
+    .btn-cancel:hover {
+      background: var(--border-color);
+    }
+
+    .btn-edit {
+      background: #667eea;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    [data-theme="dark"] .btn-edit {
+      background: #5568d3;
+    }
+
+    .btn-edit:hover {
+      background: #5568d3;
+    }
+
+    [data-theme="dark"] .btn-edit:hover {
+      background: #4a5ec4;
+    }
+
+    .btn-logout {
+      background: #ef4444;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-logout:hover {
+      background: #dc2626;
+    }
+
+    .security-section {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .settings-section {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-color);
+      margin-bottom: 30px;
+      color: var(--text-primary);
+    }
+
+    .settings-group {
+      margin-bottom: 20px;
+    }
+
+    .settings-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .toggle-label {
+      color: #1e293b;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    .progress-section {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 30px;
+    }
+
+    .progress-item {
+      margin-bottom: 20px;
+    }
+
+    .progress-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      color: #1e293b;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .progress-percentage {
+      color: #667eea;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      background: #f1f5f9;
+      border-radius: 8px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      transition: width 0.3s;
+    }
+
+    .section-full {
+      grid-column: 1 / -1;
+    }
+
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .alert.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      display: block;
+    }
+
+    [data-theme="dark"] .alert.success {
+      background: #1a4d2e;
+      color: #86efac;
+      border: 1px solid #4ade80;
+    }
+
+    .alert.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      display: block;
+    }
+
+    [data-theme="dark"] .alert.error {
+      background: #5a1f1f;
+      color: #fca5a5;
+      border: 1px solid #f87171;
+    }
+
+    .imc-status {
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .imc-status.normal {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .imc-status.overweight {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .imc-status.obese {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode nav {
+      background-color: #1e293b;
+    }
+
+    body.dark-mode .nav-button {
+      color: #93c5fd;
+    }
+
+    body.dark-mode .nav-button:hover {
+      color: #60a5fa;
+    }
+
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode h3,
+    body.dark-mode h4 {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode p {
+      color: #cbd5e1;
+    }
+
+    body.dark-mode .profile-header {
+      background: linear-gradient(135deg, #4c63d2 0%, #5a4a8a 100%);
+    }
+
+    body.dark-mode .profile-card {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+
+    body.dark-mode .info-row {
+      border-bottom-color: #334155;
+    }
+
+    body.dark-mode .info-label {
+      color: #94a3b8;
+    }
+
+    body.dark-mode .info-value {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .form-group label {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group select {
+      background-color: #334155;
+      color: #e2e8f0;
+      border-color: #475569;
+    }
+
+    body.dark-mode .form-group input:focus,
+    body.dark-mode .form-group select:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    }
+
+    body.dark-mode .settings-section {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    body.dark-mode .security-section {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    body.dark-mode .progress-section {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    body.dark-mode .progress-bar {
+      background: #334155;
+    }
+
+    body.dark-mode .toggle-label {
+      color: #e2e8f0;
+    }
+
+    body.dark-mode .btn-cancel {
+      background: #334155;
+      color: #cbd5e1;
+    }
+
+    body.dark-mode .btn-cancel:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="/images/logo.png" alt="Logótipo sobre lesões desportivas" width="60" height="60">
+        </a>
+        <span class="brand-text">SportCare</span>
+      </div>
+      <ul>
+        <li><a href="index.html" class="nav-button">Início</a></li>
+        <li><a href="prevencao.html" class="nav-button">Prevenção</a></li>
+        <li><a href="lesoes.html" class="nav-button">Lesões</a></li>
+        <li><a href="especialistas.html" class="nav-button">Especialistas</a></li>
+        <li><a href="organizacoes.html" class="nav-button">Entidades</a></li>
+        <li><a href="quizz.html" class="nav-button">Quiz</a></li>
+        <li><a href="recursosadicionais.html" class="nav-button">Recursos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="profile-container">
+    <!-- Header com Avatar -->
+    <div class="profile-header">
+      <div class="profile-avatar-section" style="position: relative;">
+        <div class="profile-avatar profile-avatar-default" id="profileAvatar" style="position: relative; cursor: pointer;" onclick="document.getElementById('photoInput').click()">
+          <i class="fas fa-user"></i>
+          <div style="position: absolute; bottom: -10px; right: -10px; background: #4a6cf7; border: 3px solid white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; color: white; transition: all 0.3s;" title="Alterar foto">
+            <i class="fas fa-camera"></i>
+          </div>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" style="display: none;">
+        <div class="profile-header-info">
+          <h1 id="profileName">Utilizador</h1>
+          <p id="profileEmail">email@example.com</p>
+          <p id="profileStatus" style="font-size: 14px; margin-top: 10px;">
+            <i class="fas fa-check-circle"></i> Membro desde <span id="memberSince">--</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertMessage" class="alert"></div>
+
+    <!-- Grid de Conteúdo -->
+    <div class="profile-content">
+      <!-- Informações Pessoais -->
+      <div class="profile-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+          <h2 style="margin: 0;"><i class="fas fa-user-circle"></i> Informações Pessoais</h2>
+          <button class="btn-edit" onclick="editPersonalInfo()">Editar</button>
+        </div>
+
+        <div id="personalInfoDisplay">
+          <div class="info-row">
+            <span class="info-label">Nome</span>
+            <span class="info-value" id="displayName">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value" id="displayEmail">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Idade</span>
+            <span class="info-value" id="displayAge">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sexo</span>
+            <span class="info-value" id="displaySex">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Altura</span>
+            <span class="info-value" id="displayHeight">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Peso</span>
+            <span class="info-value" id="displayWeight">--</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">IMC</span>
+            <span class="info-value" id="displayIMC">
+              -- <span class="imc-status">Desconhecido</span>
+            </span>
+          </div>
+        </div>
+
+        <div id="personalInfoEdit" style="display: none;">
+          <form id="personalInfoForm">
+            <div class="form-group">
+              <label>Nome Completo</label>
+              <input type="text" id="editName" placeholder="Seu nome completo">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="editEmail" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+              <label>Idade</label>
+              <input type="number" id="editAge" placeholder="25" min="1" max="120">
+            </div>
+            <div class="form-group">
+              <label>Sexo</label>
+              <select id="editSex">
+                <option value="">Selecionar</option>
+                <option value="M">Masculino</option>
+                <option value="F">Feminino</option>
+                <option value="O">Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Altura (cm)</label>
+              <input type="number" id="editHeight" placeholder="170" min="50" max="250">
+            </div>
+            <div class="form-group">
+              <label>Peso (kg)</label>
+              <input type="number" id="editWeight" placeholder="70" min="20" max="500" step="0.1">
+            </div>
+            <div class="button-group">
+              <button type="button" class="btn-save" onclick="savePersonalInfo()">Guardar</button>
+              <button type="button" class="btn-cancel" onclick="cancelEdit()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="profile-card">
+        <h2><i class="fas fa-chart-bar"></i> Estatísticas</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="value" id="quizzesCompleted">0</div>
+            <div class="label">Quizzes Completos</div>
+          </div>
+          <div class="stat-item">
+            <div class="value" id="currentLevel">1</div>
+            <div class="label">Nível</div>
+          </div>
+          <div class="stat-item">
+            <div class="value" id="totalXP">0</div>
+            <div class="label">XP Total</div>
+          </div>
+        </div>
+        <div style="padding-top: 15px; border-top: 1px solid #e2e8f0;">
+          <div class="info-row">
+            <span class="info-label">Taxa de Conclusão (Quizzes)</span>
+            <span class="info-value" id="completionRate">0%</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Últimas Atividade</span>
+            <span class="info-value" id="lastActivity">Sem registos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progresso em Recursos -->
+      <div class="profile-card section-full">
+        <h2><i class="fas fa-bullseye"></i> Meus Objetivos</h2>
+        <div id="objetivosDisplay" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+          <div style="background: linear-gradient(135deg, #f0f4ff 0%, #f5f7ff 100%); border: 1px solid #e0e7ff; padding: 16px; border-radius: 10px; text-align: center;">
+            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 8px; text-transform: uppercase;">Água</div>
+            <div style="font-size: 24px; font-weight: 700; color: #667eea;" id="displayAgua">2000</div>
+            <div style="font-size: 11px; color: #64748b;">ml/dia</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #f0f4ff 0%, #f5f7ff 100%); border: 1px solid #e0e7ff; padding: 16px; border-radius: 10px; text-align: center;">
+            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 8px; text-transform: uppercase;">Calorias</div>
+            <div style="font-size: 24px; font-weight: 700; color: #667eea;" id="displayCalorias">2500</div>
+            <div style="font-size: 11px; color: #64748b;">kcal/dia</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #f0f4ff 0%, #f5f7ff 100%); border: 1px solid #e0e7ff; padding: 16px; border-radius: 10px; text-align: center;">
+            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 8px; text-transform: uppercase;">Proteína</div>
+            <div style="font-size: 24px; font-weight: 700; color: #667eea;" id="displayProteina">150</div>
+            <div style="font-size: 11px; color: #64748b;">g/dia</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #f0f4ff 0%, #f5f7ff 100%); border: 1px solid #e0e7ff; padding: 16px; border-radius: 10px; text-align: center;">
+            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 8px; text-transform: uppercase;">Peso Alvo</div>
+            <div style="font-size: 24px; font-weight: 700; color: #667eea;" id="displayPesoAlvo">65</div>
+            <div style="font-size: 11px; color: #64748b;">kg</div>
+          </div>
+          <div style="background: linear-gradient(135deg, #f0f4ff 0%, #f5f7ff 100%); border: 1px solid #e0e7ff; padding: 16px; border-radius: 10px; text-align: center;">
+            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 8px; text-transform: uppercase;">Treino</div>
+            <div style="font-size: 24px; font-weight: 700; color: #667eea;" id="displayTreino">150</div>
+            <div style="font-size: 11px; color: #64748b;">min/semana</div>
+          </div>
+        </div>
+        <div id="objetivosEdit" style="display: none;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div class="form-group">
+              <label>Água por dia (ml)</label>
+              <input type="number" id="editAgua" placeholder="2000" min="0">
+            </div>
+            <div class="form-group">
+              <label>Calorias por dia (kcal)</label>
+              <input type="number" id="editCalorias" placeholder="2500" min="0">
+            </div>
+            <div class="form-group">
+              <label>Proteína por dia (g)</label>
+              <input type="number" id="editProteina" placeholder="150" min="0">
+            </div>
+            <div class="form-group">
+              <label>Peso Alvo (kg)</label>
+              <input type="number" id="editPesoAlvo" placeholder="65" min="20" max="300" step="0.1">
+            </div>
+            <div class="form-group">
+              <label>Treino por semana (min)</label>
+              <input type="number" id="editTreino" placeholder="150" min="0">
+            </div>
+          </div>
+          <div class="button-group">
+            <button type="button" class="btn-save" onclick="saveObjetivos()">Guardar</button>
+            <button type="button" class="btn-cancel" onclick="cancelEditObjetivos()">Cancelar</button>
+          </div>
+        </div>
+        <button class="btn-edit" onclick="editObjetivos()" style="margin-top: 12px; width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;">Editar Objetivos</button>
+      </div>
+
+      <!-- Progresso em Recursos -->
+      <div class="profile-card section-full">
+        <h2><i class="fas fa-book"></i> Progresso em Recursos</h2>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">Prevenção</span>
+            <span class="progress-percentage" id="progressPreventionPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%;" id="progressPrevention"></div>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">Lesões</span>
+            <span class="progress-percentage" id="progressInjuriesPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%;" id="progressInjuries"></div>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-label">Especialistas</span>
+            <span class="progress-percentage" id="progressSpecialistsPct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%;" id="progressSpecialists"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configurações de Tema e Fonte -->
+      <div class="settings-section section-full">
+        <h2 style="margin-top: 0;"><i class="fas fa-cog"></i> Preferências de Aplicação</h2>
+        <div class="settings-group">
+          <div class="toggle-switch">
+            <span class="toggle-label">Modo Escuro</span>
+            <label class="switch">
+              <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="toggle-switch">
+            <span class="toggle-label">Notificações</span>
+            <label class="switch">
+              <input type="checkbox" id="notificationsToggle" checked onchange="toggleNotifications()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <label>Tamanho de Letra</label>
+          <div class="info-row" style="padding: 12px 0; border: none;">
+            <span style="font-size: 12px;">A</span>
+            <input type="range" id="fontSizeSlider" min="80" max="130" value="100" step="10" onchange="changeFontSize()" style="flex: 1; margin: 0 12px;">
+            <span style="font-size: 18px;">A</span>
+            <span id="fontSizeValue" style="margin-left: 12px; font-weight: 600; color: #1e293b;">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segurança -->
+      <div class="security-section section-full">
+        <h2 style="margin-top: 0;"><i class="fas fa-shield-alt"></i> Segurança</h2>
+        <button class="btn-logout" onclick="changePassword()">
+          <i class="fas fa-key"></i> Alterar Palavra-passe
+        </button>
+        <button class="btn-logout" style="background: #64748b; margin-top: 10px;" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Terminar Sessão
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/Js/profile-system.js" defer></script>
+  <script>
+    // Profile Page JS
+    class ProfilePage {
+      constructor() {
+        this.userData = this.loadUserData();
+        this.init();
+      }
+
+      init() {
+        this.loadProfileData();
+        this.attachEventListeners();
+      }
+
+      loadUserData() {
+        const saved = localStorage.getItem('sportcare_profile');
+        const auth = localStorage.getItem('sportcare_auth');
+        return {
+          ...JSON.parse(saved || '{}'),
+          ...JSON.parse(auth || '{}')
+        };
+      }
+
+      loadProfileData() {
+        // Load user info
+        const username = this.userData.username || 'Utilizador';
+        const email = this.userData.email || 'email@example.com';
+        
+        document.getElementById('profileName').textContent = username;
+        document.getElementById('profileEmail').textContent = email;
+        document.getElementById('displayName').textContent = username;
+        document.getElementById('displayEmail').textContent = email;
+
+        // Load personal info
+        document.getElementById('displayAge').textContent = this.userData.idade || '--';
+        document.getElementById('displaySex').textContent = this.userData.sexo || '--';
+        document.getElementById('displayHeight').textContent = this.userData.altura ? this.userData.altura + ' cm' : '--';
+        document.getElementById('displayWeight').textContent = this.userData.metaPeso ? this.userData.metaPeso + ' kg' : '--';
+
+        // Calculate and display IMC
+        if (this.userData.altura && this.userData.metaPeso) {
+          const altura = this.userData.altura / 100;
+          const imc = (this.userData.metaPeso / (altura * altura)).toFixed(1);
+          let status = 'Normal';
+          let statusClass = 'normal';
+          
+          if (imc < 18.5) status = 'Abaixo do peso';
+          else if (imc < 25) { status = 'Normal'; statusClass = 'normal'; }
+          else if (imc < 30) { status = 'Sobrepeso'; statusClass = 'overweight'; }
+          else { status = 'Obeso'; statusClass = 'obese'; }
+          
+          document.getElementById('displayIMC').innerHTML = 
+            `${imc} <span class="imc-status ${statusClass}">${status}</span>`;
+        }
+
+        // Load objectives
+        const objetivos = this.userData.objetivos || {
+          agua: 2000,
+          calorias: 2500,
+          proteina: 150,
+          pesoAlvo: 65,
+          treino: 150
+        };
+
+        document.getElementById('displayAgua').textContent = objetivos.agua;
+        document.getElementById('displayCalorias').textContent = objetivos.calorias;
+        document.getElementById('displayProteina').textContent = objetivos.proteina;
+        document.getElementById('displayPesoAlvo').textContent = objetivos.pesoAlvo;
+        document.getElementById('displayTreino').textContent = objetivos.treino;
+
+        // Load photo
+        if (this.userData.fotoPerfil) {
+          const avatar = document.getElementById('profileAvatar');
+          avatar.innerHTML = `<img src="${this.userData.fotoPerfil}" alt="Foto de perfil" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; bottom: -10px; right: -10px; background: #4a6cf7; border: 3px solid white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; color: white;" onclick="document.getElementById('photoInput').click()" title="Alterar foto">
+              <i class="fas fa-camera"></i>
+            </div>`;
+        }
+
+        // Load stats from localStorage
+        this.loadStats();
+
+        // Set member since date
+        const joinDate = this.userData.joinDate || new Date().toLocaleDateString('pt-PT');
+        document.getElementById('memberSince').textContent = joinDate;
+
+        // Load theme
+        this.loadTheme();
+      }
+
+      loadEditForm() {
+        document.getElementById('editName').value = this.userData.username || '';
+        document.getElementById('editEmail').value = this.userData.email || '';
+        document.getElementById('editAge').value = this.userData.idade || '';
+        document.getElementById('editSex').value = this.userData.sexo || '';
+        document.getElementById('editHeight').value = this.userData.altura || '';
+        document.getElementById('editWeight').value = this.userData.metaPeso || '';
+
+        const objetivos = this.userData.objetivos || {};
+        document.getElementById('editAgua').value = objetivos.agua || 2000;
+        document.getElementById('editCalorias').value = objetivos.calorias || 2500;
+        document.getElementById('editProteina').value = objetivos.proteina || 150;
+        document.getElementById('editPesoAlvo').value = objetivos.pesoAlvo || 65;
+        document.getElementById('editTreino').value = objetivos.treino || 150;
+      }
+
+      loadStats() {
+        // Get quiz stats
+        const quizzStats = localStorage.getItem('sportcare_quizz_stats');
+        if (quizzStats) {
+          const stats = JSON.parse(quizzStats);
+          document.getElementById('quizzesCompleted').textContent = stats.completed || 0;
+          document.getElementById('completionRate').textContent = stats.rate || '0%';
+          document.getElementById('lastActivity').textContent = stats.lastActivity || 'Sem registos';
+        }
+
+        // Get XP data
+        const xpData = localStorage.getItem('sportcare_xp');
+        if (xpData) {
+          const xp = JSON.parse(xpData);
+          document.getElementById('totalXP').textContent = xp.total || 0;
+          document.getElementById('currentLevel').textContent = xp.level || 1;
+        }
+
+        // Set random progress for demo
+        this.setRandomProgress();
+      }
+
+      setRandomProgress() {
+        const progresses = {
+          'Prevention': Math.floor(Math.random() * 100),
+          'Injuries': Math.floor(Math.random() * 100),
+          'Specialists': Math.floor(Math.random() * 100)
+        };
+
+        document.getElementById('progressPrevention').style.width = progresses.Prevention + '%';
+        document.getElementById('progressPreventionPct').textContent = progresses.Prevention + '%';
+
+        document.getElementById('progressInjuries').style.width = progresses.Injuries + '%';
+        document.getElementById('progressInjuriesPct').textContent = progresses.Injuries + '%';
+
+        document.getElementById('progressSpecialists').style.width = progresses.Specialists + '%';
+        document.getElementById('progressSpecialistsPct').textContent = progresses.Specialists + '%';
+      }
+
+      loadTheme() {
+        const isDarkMode = this.userData.tema === 'dark';
+        document.getElementById('darkModeToggle').checked = isDarkMode;
+        if (isDarkMode) {
+          document.body.classList.add('dark-mode');
+        }
+      }
+
+      attachEventListeners() {
+        // Font size from slider
+        document.getElementById('fontSizeSlider').addEventListener('change', () => {
+          this.changeFontSize();
+        });
+      }
+
+      changeFontSize() {
+        const size = document.getElementById('fontSizeSlider').value;
+        document.documentElement.style.fontSize = (16 * size / 100) + 'px';
+        document.getElementById('fontSizeValue').textContent = size + '%';
+        
+        // Save preference
+        this.userData.fontSize = size;
+        localStorage.setItem('sportcare_profile', JSON.stringify(this.userData));
+      }
+
+      showAlert(message, type) {
+        const alert = document.getElementById('alertMessage');
+        alert.textContent = message;
+        alert.className = 'alert ' + type;
+        
+        setTimeout(() => {
+          alert.className = 'alert';
+        }, 3000);
+      }
+    }
+
+    // Global functions
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const photoData = e.target.result;
+        
+        const avatar = document.getElementById('profileAvatar');
+        avatar.innerHTML = `<img src="${photoData}" alt="Foto de perfil" style="width: 100%; height: 100%; object-fit: cover;">
+          <div style="position: absolute; bottom: -10px; right: -10px; background: #4a6cf7; border: 3px solid white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; color: white;" onclick="document.getElementById('photoInput').click()" title="Alterar foto">
+            <i class="fas fa-camera"></i>
+          </div>`;
+
+        const userData = JSON.parse(localStorage.getItem('sportcare_profile') || '{}');
+        userData.fotoPerfil = photoData;
+        localStorage.setItem('sportcare_profile', JSON.stringify(userData));
+
+        const page = new ProfilePage();
+        page.showAlert('Foto atualizada com sucesso!', 'success');
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function editObjetivos() {
+      document.getElementById('objetivosDisplay').style.display = 'none';
+      document.getElementById('objetivosEdit').style.display = 'block';
+    }
+
+    function cancelEditObjetivos() {
+      document.getElementById('objetivosDisplay').style.display = 'block';
+      document.getElementById('objetivosEdit').style.display = 'none';
+    }
+
+    function saveObjetivos() {
+      const objetivos = {
+        agua: parseInt(document.getElementById('editAgua').value) || 2000,
+        calorias: parseInt(document.getElementById('editCalorias').value) || 2500,
+        proteina: parseInt(document.getElementById('editProteina').value) || 150,
+        pesoAlvo: parseFloat(document.getElementById('editPesoAlvo').value) || 65,
+        treino: parseInt(document.getElementById('editTreino').value) || 150
+      };
+
+      const userData = JSON.parse(localStorage.getItem('sportcare_profile') || '{}');
+      userData.objetivos = objetivos;
+      localStorage.setItem('sportcare_profile', JSON.stringify(userData));
+
+      const page = new ProfilePage();
+      page.showAlert('Objetivos atualizado com sucesso!', 'success');
+      cancelEditObjetivos();
+    }
+
+    function editPersonalInfo() {
+      document.getElementById('personalInfoDisplay').style.display = 'none';
+      document.getElementById('personalInfoEdit').style.display = 'block';
+    }
+
+    function cancelEdit() {
+      document.getElementById('personalInfoDisplay').style.display = 'block';
+      document.getElementById('personalInfoEdit').style.display = 'none';
+    }
+
+    function savePersonalInfo() {
+      const userData = {
+        username: document.getElementById('editName').value,
+        email: document.getElementById('editEmail').value,
+        idade: document.getElementById('editAge').value,
+        sexo: document.getElementById('editSex').value,
+        altura: document.getElementById('editHeight').value,
+        metaPeso: document.getElementById('editWeight').value
+      };
+
+      const saved = JSON.parse(localStorage.getItem('sportcare_profile') || '{}');
+      const updated = { ...saved, ...userData };
+      localStorage.setItem('sportcare_profile', JSON.stringify(updated));
+
+      const page = new ProfilePage();
+      page.showAlert('Perfil atualizado com sucesso!', 'success');
+      cancelEdit();
+    }
+
+    function toggleDarkMode() {
+      const isDarkMode = document.getElementById('darkModeToggle').checked;
+      document.body.classList.toggle('dark-mode', isDarkMode);
+      
+      const userData = JSON.parse(localStorage.getItem('sportcare_profile') || '{}');
+      userData.tema = isDarkMode ? 'dark' : 'light';
+      localStorage.setItem('sportcare_profile', JSON.stringify(userData));
+    }
+
+    function toggleNotifications() {
+      const enabled = document.getElementById('notificationsToggle').checked;
+      const page = new ProfilePage();
+      page.showAlert(
+        'Notificações ' + (enabled ? 'ativadas' : 'desativadas'),
+        'success'
+      );
+    }
+
+    function changeFontSize() {
+      const size = document.getElementById('fontSizeSlider').value;
+      document.documentElement.style.fontSize = (16 * size / 100) + 'px';
+      document.getElementById('fontSizeValue').textContent = size + '%';
+      
+      const userData = JSON.parse(localStorage.getItem('sportcare_profile') || '{}');
+      userData.fontSize = size;
+      localStorage.setItem('sportcare_profile', JSON.stringify(userData));
+    }
+
+    function changePassword() {
+      alert('Funcionalidade de mudança de palavra-passe em desenvolvimento.\n\nPor enquanto, pode utilizar o sistema de recuperação de senha no login.');
+    }
+
+    function logout() {
+      if (confirm('Tem a certeza que deseja terminar a sessão?')) {
+        localStorage.removeItem('sportcare_sessao');
+        window.location.href = 'autenticaçao.html';
+      }
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      new ProfilePage();
+    });
+  </script>
+</body>
+</html>

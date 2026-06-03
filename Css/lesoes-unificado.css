@@ -1,0 +1,148 @@
+/* Base */
+:root{
+  --bg-gradient: linear-gradient(135deg, #f7f7fb 0%, #ffffff 60%);
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #6b4cf7;
+  --card-bg: #ffffff;
+  --shadow: 0 8px 24px rgba(16,24,40,0.06);
+  --shadow-strong: 0 14px 40px rgba(16,24,40,0.09);
+}
+
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+.container-lesao{
+  max-width:1100px;
+  margin:28px auto 80px;
+  padding:22px;
+}
+
+/* Breadcrumb */
+.breadcrumb-voltar{
+  display:inline-block;
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:600;
+  margin-bottom:18px;
+}
+.breadcrumb-voltar .breadcrumb-atual{color:var(--text);font-weight:700;margin-left:6px}
+
+/* Header novo */
+.header-lesao-novo{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:28px;
+  align-items:center;
+  background:transparent;
+}
+
+.header-content h1{
+  margin:0 0 10px 0;
+  font-size:34px;
+  letter-spacing: -0.5px;
+}
+.header-content .descricao{
+  margin:0 0 16px 0;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.header-image{
+  display:flex;
+  justify-content:center;
+}
+.header-image img{
+  width:100%;
+  max-width:220px;
+  border-radius:16px;
+  box-shadow:var(--shadow-strong);
+  object-fit:cover;
+}
+
+/* Badges info */
+.info-badges{
+  display:flex;
+  gap:12px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+.badge{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card-bg);
+  padding:8px 12px;
+  border-radius:999px;
+  box-shadow:var(--shadow);
+  font-size:14px;
+}
+.badge .badge-icon{font-size:10px;color:var(--accent)}
+.badge .badge-label{color:var(--muted);font-weight:600;margin-right:4px}
+.badge .badge-value{font-weight:700;color:var(--text)}
+
+/* Secoes grid */
+.secoes-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:28px;
+}
+.secao-card{
+  background:var(--card-bg);
+  padding:18px;
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+}
+.secao-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.secao-icon{background:rgba(107,76,247,0.08);padding:8px;border-radius:8px;font-weight:700;color:var(--accent)}
+.secao-card h2{margin:0;font-size:16px}
+.secao-lista{margin:8px 0 0 18px;color:var(--muted);line-height:1.5}
+
+/* Alertas */
+.sinais-alerta{margin-top:22px;background:linear-gradient(180deg,#fffefe,#fffbfb);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+.alerta-header{display:flex;align-items:center;gap:12px}
+.alerta-icon{font-size:22px;color:#f59e0b}
+.alerta-descricao{color:var(--muted);margin:8px 0}
+.alerta-items{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.alerta-item{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:8px;background:linear-gradient(180deg,#fff,#fff);box-shadow:var(--shadow)}
+.alerta-item-icon{font-size:18px;color:#ef4444}
+.alerta-item p{margin:0;font-size:14px}
+
+/* Exercícios */
+.exercicios-recomendados{margin-top:26px}
+.exercicios-recomendados h2{margin:0 0 12px 0}
+.exercicios-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.exercicio-card{background:var(--card-bg);padding:12px;border-radius:10px;box-shadow:var(--shadow);text-align:center}
+.exercicio-card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.exercicio-card p{margin:10px 0 0 0;font-weight:600;color:var(--text)}
+
+/* Small tweaks for global legacy classes (keeps compatibility) */
+.retangulolesoes{transition:transform .25s ease,box-shadow .25s ease}
+
+/* Responsiveness */
+@media (max-width:1000px){
+  .header-lesao-novo{grid-template-columns:1fr 260px}
+  .secoes-grid{grid-template-columns:repeat(2,1fr)}
+  .alerta-items{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .header-lesao-novo{grid-template-columns:1fr;gap:18px}
+  .header-image img{max-width:260px;margin:0 auto}
+  .secoes-grid{grid-template-columns:1fr}
+  .exercicios-grid{grid-template-columns:repeat(2,1fr)}
+  .alerta-items{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .exercicios-grid{grid-template-columns:1fr}
+  .exercicio-card img{height:120px}
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos Adicionais</title>
+  <link rel="stylesheet" href="/Css/styles.css">
+  <link rel="stylesheet" href="/Css/recursos.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- 🔵 Barra de navegação -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="/images/logo.png" alt="Logótipo sobre lesões desportivas" width="60" height="60">
+        </a>
+        <span class="brand-text">SportCare</span>
+      </div>
+      <ul>
+        <li><a href="index.html" class="nav-button">Início</a></li>
+        <li><a href="prevencao.html" class="nav-button">Prevenção</a></li>
+        <li><a href="lesoes.html" class="nav-button">Lesões</a></li>
+        <li><a href="especialistas.html" class="nav-button">Especialistas</a></li>
+        <li><a href="organizacoes.html" class="nav-button">Entidades</a></li>
+        <li><a href="quizz.html" class="nav-button">Quiz</a></li>
+        <li><a href="recursosadicionais.html" class="nav-button">Recursos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 🔵 Conteúdo principal -->
+  <div class="recursos-container">
+    <header class="recursos-header">
+      <h1>Recursos Adicionais</h1>
+      <p>Materiais úteis para a tua evolução.</p>
+    </header>
+
+    <div class="tabs">
+      <a href="todos-recursos.html" class="tab active">Todos</a>
+      <a href="artigos.html" class="tab">Artigos</a>
+      <a href="videosrecursos.html" class="tab">Vídeos</a>
+      <a href="guia.html" class="tab">Guias</a>
+      <a href="perguntas.html" class="tab">FAQs</a>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <img src="/images/aquecimento.jpg" alt="Aquecimento" class="card-img">
+        <span class="tag">ARTIGO</span>
+        <h3>A Importância do Aquecimento</h3>
+        <p>Descobre como um bom aquecimento pode prevenir lesões.</p>
+        <a href="aquecimento.html" class="card-link">Ler artigo →</a>
+      </div>
+
+      <div class="card">
+        <img src="/images/alongamento.jpg" alt="Alongamentos" class="card-img">
+        <span class="tag">VÍDEO</span>
+        <h3>Alongamentos para Pós-Treino</h3>
+        <p>Vídeo com alongar essenciais para recuperação.</p>
+        <a href="alongamento.html" class="card-link">Ver vídeo →</a>
+      </div>
+
+      <div class="card">
+        <img src="/images/recuperacao.jpg" alt="Guia de Recuperação" class="card-img">
+        <span class="tag">GUIA</span>
+        <h3>Guia de Recuperação</h3>
+        <p>Passos essenciais para uma recuperação eficaz.</p>
+        <a href="guia.html" class="card-link">Ver guia →</a>
+      </div>
+
+      <div class="card">
+        <img src="/images/faq.jpg" alt="Perguntas Frequentes" class="card-img">
+        <span class="tag">FAQ</span>
+        <h3>Perguntas Frequentes</h3>
+        <p>Tira as dúvidas mais comuns sobre treino e lesões.</p>
+        <a href="perguntas.html" class="card-link">Ver perguntas →</a>
+      </div>
+
+      <div class="card card-extra">
+        <img src="/images/testemunhos.jpg" alt="Testemunhos" class="card-img">
+        <span class="tag">TESTEMUNHOS</span>
+        <h3>Testemunhos Anónimos</h3>
+        <p>Histórias reais de recuperação e experiências com lesões.</p>
+        <a href="testemunhos.html" class="card-link">Ler testemunhos →</a>
+      </div>
+
+      <div class="card card-extra">
+        <img src="/images/jogo.jpg" alt="Jogo XP" class="card-img">
+        <span class="tag">JOGO</span>
+        <h3>Jogo XP — Ganha pontos enquanto aprendes</h3>
+        <p>Acumula XP por ver vídeos, completar aquecimentos e guias. Sobe de nível!</p>
+        <a href="jogo-xp.html" class="card-link">Jogar →</a>
+      </div>
+    </div>
+
+    <div class="ver-todos">
+      <button id="ver-todos-btn" class="ver-todos-link">Ver todos os recursos →</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('ver-todos-btn').addEventListener('click', function() {
+      const extras = document.querySelectorAll('.card-extra');
+      extras.forEach(card => {
+        card.style.display = card.style.display === 'none' ? 'block' : 'none';
+      });
+      this.textContent = this.textContent.includes('Ver todos') ? 'Ocultar →' : 'Ver todos os recursos →';
+    });
+  </script>
+  <script src="recursos.js"></script>
+  <script src="/Js/profile-system.js" defer></script>
+</body>
+</html>

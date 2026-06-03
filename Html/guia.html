@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guias</title>
+  <link rel="stylesheet" href="/Css/styles.css">
+  <link rel="stylesheet" href="/Css/profile-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      padding: 0;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .recursos-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    .recursos-header {
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .recursos-header h1 {
+      font-size: 28px;
+      margin: 0;
+      color: #000;
+    }
+
+    .recursos-header p {
+      color: #64748b;
+      margin-top: 8px;
+      font-size: 15px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+      transition: color 0.3s;
+      padding: 0;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .tab.active {
+      color: #2563eb;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 5px;
+    }
+
+    .tab:hover {
+      color: #2563eb;
+    }
+
+    h1, h2 {
+      color: #1e3a8a;
+      text-align: left;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .video-box {
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 315px;
+      border: none;
+    }
+
+    a {
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="index.html">
+          <img src="/images/logo.png" alt="Logótipo sobre lesões desportivas" width="60" height="60">
+        </a>
+        <span class="brand-text">SportCare</span>
+      </div>
+      <ul>
+        <li><a href="index.html" class="nav-button">Início</a></li>
+        <li><a href="prevencao.html" class="nav-button">Prevenção</a></li>
+        <li><a href="lesoes.html" class="nav-button">Lesões</a></li>
+        <li><a href="especialistas.html" class="nav-button">Especialistas</a></li>
+        <li><a href="organizacoes.html" class="nav-button">Entidades</a></li>
+        <li><a href="quizz.html" class="nav-button">Quiz</a></li>
+        <li><a href="recursosadicionais.html" class="nav-button">Recursos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="recursos-container">
+    <header class="recursos-header">
+      <h1>Guia de Recuperação</h1>
+      <p>Passos essenciais para uma recuperação eficaz.</p>
+    </header>
+
+    <div class="tabs">
+      <a href="todos-recursos.html" class="tab">Todos</a>
+      <a href="artigos.html" class="tab">Artigos</a>
+      <a href="videosrecursos.html" class="tab">Vídeos</a>
+      <a href="guia.html" class="tab active">Guias</a>
+      <a href="perguntas.html" class="tab">FAQs</a>
+    </div>
+
+    <!-- SECÇÃO 1 -->
+    <div class="card">
+      <h2>1. Primeiras 48 horas: o que fazer?</h2>
+      <p>
+        Nas primeiras 48 horas após uma lesão, o foco deve ser reduzir dor e inflamação.
+        O protocolo mais recomendado é o <strong>RICE</strong>:
+      </p>
+      <ul>
+        <li><strong>R</strong>epouso</li>
+        <li><strong>I</strong>ce (gelo)</li>
+        <li><strong>C</strong>ompressão</li>
+        <li><strong>E</strong>levação</li>
+      </ul>
+      <p>
+        Evita calor, massagens intensas e treino durante este período.
+      </p>
+    </div>
+
+    <!-- SECÇÃO 2 -->
+    <div class="card">
+      <h2>2. Recuperação ativa</h2>
+      <p>
+        Após a fase inicial, a recuperação ativa ajuda a restaurar mobilidade e força.
+        Inclui exercícios leves, alongamentos controlados e movimentos sem dor.
+      </p>
+
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/2tM1LFFxeKg" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- SECÇÃO 3 -->
+    <div class="card">
+      <h2>3. Fortalecimento e reabilitação</h2>
+      <p>
+        O fortalecimento progressivo é essencial para evitar recidivas.  
+        Trabalha músculos estabilizadores, mobilidade e técnica.
+      </p>
+
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/UBMk30rjy0o" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- SECÇÃO 4 -->
+    <div class="card">
+      <h2>4. Quando voltar ao treino?</h2>
+      <p>
+        Só deves regressar ao treino quando:
+      </p>
+      <ul>
+        <li>não houver dor</li>
+        <li>tiveres amplitude de movimento normal</li>
+        <li>a força estiver semelhante ao lado não lesionado</li>
+        <li>conseguires realizar movimentos específicos da modalidade sem desconforto</li>
+      </ul>
+    </div>
+
+    <!-- SECÇÃO 5 -->
+    <div class="card">
+      <h2>Artigos e Estudos Científicos</h2>
+      <ul>
+        <li>
+          <a href="https://bjsm.bmj.com/content/54/2/82" target="_blank">
+            British Journal of Sports Medicine – Guidelines de reabilitação
+          </a>
+        </li>
+        <li>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/29135664/" target="_blank">
+            PubMed – Reabilitação progressiva e prevenção de recidivas
+          </a>
+        </li>
+        <li>
+          <a href="https://www.acsm.org" target="_blank">
+            American College of Sports Medicine – Protocolos de recuperação
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SECÇÃO 6 -->
+    <div class="card">
+      <h2>Recomendações de Profissionais</h2>
+      <ul>
+        <li>
+          <a href="https://www.youtube.com/@SquatUniversity" target="_blank">
+            Dr. Aaron Horschig (Squat University) – Reabilitação baseada em evidência
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/andrewsportspt" target="_blank">
+            Andrew Sports PT – Fisioterapia desportiva
+          </a>
+        </li>
+        <li>
+          <a href="https://www.physio-network.com" target="_blank">
+            Physio Network – Artigos e cursos para fisioterapeutas
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="/Js/profile-system.js" defer></script>
+</body>
+</html>

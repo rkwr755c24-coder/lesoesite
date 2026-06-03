@@ -1,0 +1,159 @@
+/* ===== FUNDO E ESTRUTURA ===== */
+body {
+  background: linear-gradient(to bottom right, #f3f0ff, #ffffff);
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== HEADER HERÓI COM FUNDO ===== */
+.prevencao-hero {
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prevencao-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+}
+
+.prevencao-header {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  width: 100%;
+  padding: 60px 20px;
+}
+
+.prevencao-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: #1e1e1e;
+}
+
+.prevencao-header p {
+  font-size: 16px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.container-prevencao {
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 50px 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* ===== LISTA DE PREVENÇÃO ===== */
+.retangulo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== CADA BLOCO ===== */
+a.retangulo-prevencao {
+  display: flex;
+  align-items: flex-start;
+  background-color: #f8f6ff;
+  padding: 20px 22px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #ece8ff;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.retangulo-prevencao:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ===== ÍCONES ===== */
+.icone-prevencao {
+  font-size: 32px;
+  color: #6b4cf7;
+  margin-right: 22px;
+  margin-top: 4px;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* ===== TEXTO ===== */
+.retangulo-prevencao h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #1e1e1e;
+  font-weight: 600;
+}
+
+.retangulo-prevencao p {
+  margin: 6px 0 0 0;
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ===== ANIMAÇÃO ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== DETALHES DA PREVENÇÃO ===== */
+.detail-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  border: 1px solid #ece8ff;
+  box-shadow: 0 16px 35px rgba(0,0,0,0.08);
+  line-height: 1.7;
+}
+
+.detail-card h2 {
+  margin-top: 24px;
+  font-size: 22px;
+  color: #1e1e1e;
+}
+
+.detail-card p {
+  margin: 18px 0;
+  color: #475569;
+  font-size: 16px;
+}
+
+.detail-list {
+  margin: 18px 0;
+  padding-left: 24px;
+}
+
+.detail-list li {
+  margin-bottom: 12px;
+  color: #475569;
+}

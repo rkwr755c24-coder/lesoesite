@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz de Lesões</title>
+    <link rel="stylesheet" href="/Css/styles.css">
+    <link rel="stylesheet" href="/Css/quizz.css">
+    <link rel="stylesheet" href="/Css/profile-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="/images/logo.png" alt="Logótipo sobre lesões desportivas" width="60" height="60">
+                </a>
+                <span class="brand-text">SportCare</span>
+            </div>
+            <ul>
+                <li><a href="index.html" class="nav-button">Início</a></li>
+                <li><a href="prevencao.html" class="nav-button">Prevenção</a></li>
+                <li><a href="lesoes.html" class="nav-button">Lesões</a></li>
+                <li><a href="especialistas.html" class="nav-button">Especialistas</a></li>
+                <li><a href="organizacoes.html" class="nav-button">Entidades</a></li>
+                <li><a href="quizz.html" class="nav-button active">Quiz</a></li>
+                <li><a href="recursosadicionais.html" class="nav-button">Recursos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="progress-wrapper">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="quiz-container">
+        <h2 id="pergunta">Clique em começar!</h2>
+
+        <div id="opcoes"></div>
+
+        <button id="btn-start" class="btn-start">Começar Quiz</button>
+        <button id="btn-next" class="btn-next" style="display:none;">Próxima</button>
+        <button id="btn-restart" class="btn-restart" style="display:none;">Recomeçar Quiz</button>
+
+        <p id="resultado"></p>
+        <img id="gif-resultado" style="display:none; width:300px; height:300px; margin:30px auto; object-fit:contain;" alt="Resultado do Quiz">
+    </div>
+
+    <!-- NOTA: sem type="module" -->
+    <script src="/Js/quizz.js"></script>
+    <script src="/Js/profile-system.js" defer></script>
+</body>
+</html>
